@@ -1,0 +1,314 @@
+/* ================= GLOBAL ================= */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background-attachment: fixed;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+.preview-img {
+    width: 100%;
+    max-width: 350px;   /* 🔥 smaller & clean */
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    padding: 15px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: white;
+    background: #ff9800;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #ff5722;
+    transform: scale(1.1);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ================= CARD ================= */
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    width: 600px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s ease;
+}
+
+.card h2,
+.card h3 {
+    margin-top: 0;
+    text-align: center;
+    color: #1e3c72;
+}
+
+/* ================= HISTORY LAYOUT ================= */
+
+.history-flex {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.history-flex .card {
+    width: 520px;
+}
+
+/* ================= TABLE ================= */
+
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card th {
+    background: #2a5298;
+    color: white;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.card td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.card tr:hover {
+    background: rgba(42, 82, 152, 0.08);
+}
+
+/* ================= FORM ================= */
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 5px rgba(42,82,152,0.4);
+}
+
+button {
+    
+    background: #2a5298;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1e3c72;
+    transform: scale(1.05);
+}
+
+/* ================= DELETE BUTTON ================= */
+
+.delete-btn {
+    background: #e53935;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #b71c1c;
+    transform: scale(1.1);
+}
+
+/* ================= BRAND SECTION (IMAGE FIX) ================= */
+
+.brand-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.brand-btn {
+    background: #1e1e1f;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: 160px;
+    text-align: center;
+}
+
+/* FIXED IMAGE STYLE */
+.brand-btn img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;   /* Prevents stretching */
+    display: block;
+    margin: 0 auto;
+}
+
+.brand-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Large Preview Images */
+.preview-img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 12px;
+    margin: 20px auto;
+    display: block;
+    transition: 0.4s ease;
+}
+
+.preview-img:hover {
+    transform: scale(1.05);
+}
+
+/* ================= DARK MODE TOGGLE ================= */
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+    margin-left: 20px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 34px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "🌙";
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 14px;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #2a5298;
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+    content: "☀";
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+}
+
+body.dark-mode .card {
+    background: rgba(30, 30, 30, 0.95);
+    color: white;
+}
+
+body.dark-mode .card h2,
+body.dark-mode .card h3 {
+    color: #ffffff;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #2c2c2c;
+    color: white;
+    border: 1px solid #555;
+}
+
+body.dark-mode th {
+    background: #333;
+}
+
+body.dark-mode td {
+    border-bottom: 1px solid #444;
+}
+
+body.dark-mode tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+body.dark-mode .delete-btn {
+    background: #ff4444;
+}
+
+
+

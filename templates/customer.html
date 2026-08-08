@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Customer Order</h2>
+
+        <form method="POST">
+
+           <label>Name</label><br>
+<input type="text"
+       name="name"
+       placeholder="Enter customer name"
+       pattern="[A-Za-z ]+"
+       title="Only letters allowed"
+       required>
+
+            <label>Phone</label><br>
+            <input type="number" name="phone" placeholder="Enter phone number" required>
+
+            <label>Select Brand</label><br>
+            <select name="brand" id="brandSelect" onchange="filterAccessories()" required>
+                <option value="">Select Brand</option>
+                <option>Yamaha</option>
+                <option>Royal Enfield</option>
+                <option>Bajaj</option>
+                <option>TVS</option>
+            </select>
+
+            <label>Select Accessory</label><br>
+            <select name="accessory" id="accessorySelect" required>
+                <option value="">Select Accessory</option>
+            </select>
+
+            <label>Quantity</label><br>
+            <input type="number" name="quantity" id="qty" oninput="calculateTotal()" placeholder="Enter quantity" required>
+
+            <label>Total Price</label><br>
+            <input type="text" id="total" readonly>
+
+            <br>
+            <button type="submit">Place Order</button>
+
+        </form>
+
+        <hr style="margin:30px 0;">
+
+        <h3>Customer History</h3>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Accessory</th>
+                <th>Total</th>
+            </tr>
+
+            {% for c in customers %}
+            <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.accessory }}</td>
+                <td>₹{{ c.total_price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentPrice = 0;
+
+function filterAccessories() {
+    let brand = document.getElementById("brandSelect").value;
+
+    fetch("/get_accessories/" + brand)
+    .then(response => response.json())
+    .then(data => {
+
+        let accessorySelect = document.getElementById("accessorySelect");
+        accessorySelect.innerHTML = '<option value="">Select Accessory</option>';
+
+        data.forEach(item => {
+            let option = document.createElement("option");
+            option.value = item.accessory;
+            option.text = item.accessory + " (Stock: " + item.quantity + ")";
+            option.setAttribute("data-price", item.price);
+            accessorySelect.appendChild(option);
+        });
+    });
+}
+
+document.getElementById("accessorySelect").addEventListener("change", function(){
+    let selected = this.options[this.selectedIndex];
+    currentPrice = selected.getAttribute("data-price");
+    calculateTotal();
+});
+
+function calculateTotal(){
+    let qty = document.getElementById("qty").value;
+    if(qty && currentPrice){
+        document.getElementById("total").value = qty * currentPrice;
+    }
+}
+
+</script>
+
+{% endblock %}

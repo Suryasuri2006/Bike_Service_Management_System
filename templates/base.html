@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bike Service Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="nav-btn">Home</a>
+    <a href="/accessories" class="nav-btn">Accessories</a>
+    <a href="/customer" class="nav-btn">Customer</a>
+    <a href="/stock" class="nav-btn">Stock</a>
+    <a href="/history" class="nav-btn">History</a>
+    <a href="/contact" class="nav-btn">Contact</a>
+
+    <!-- Dark Mode Toggle Switch -->
+    <label class="theme-switch">
+        <input type="checkbox" id="darkToggle" onchange="toggleDarkMode()">
+        <span class="slider"></span>
+    </label>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    // Save preference
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+}
+
+// Apply saved theme when page loads
+window.onload = function () {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+};
+</script>
+
+
+</body>
+</html>

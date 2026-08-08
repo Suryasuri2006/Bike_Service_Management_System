@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <div class="card">
+
+        <h2>Add / Update Stock</h2>
+
+        <form method="POST">
+
+            <label>Select Brand</label><br>
+            <select name="brand" required>
+                <option>Yamaha</option>
+                <option>Royal Enfield</option>
+                <option>Bajaj</option>
+                <option>TVS</option>
+            </select>
+
+            <label>Accessory Name</label><br>
+            <input type="text" name="accessory" placeholder="Enter accessory name" required>
+
+            <label>Quantity</label><br>
+            <input type="number" name="quantity" placeholder="Enter quantity" required>
+
+            <label>Price</label><br>
+            <input type="number" name="price" placeholder="Enter price" required>
+
+            <br>
+            <button type="submit">Save</button>
+
+        </form>
+
+        <hr style="margin:30px 0;">
+
+        <h3>Current Stock</h3>
+
+        <table>
+            <tr>
+                <th>Brand</th>
+                <th>Accessory</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+
+            {% for s in stock %}
+            <tr>
+                <td>{{ s.brand }}</td>
+                <td>{{ s.accessory }}</td>
+                <td>{{ s.quantity }}</td>
+                <td>₹{{ s.price }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

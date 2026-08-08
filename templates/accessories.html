@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <div class="card">
+
+        <h2>Select Brand</h2>
+
+        <div class="brand-container">
+
+            <button class="brand-btn" onclick="loadBrand('Yamaha')">
+                <img src="{{ url_for('static', filename='images/yamaha.jpg') }}">
+                <p>Yamaha</p>
+            </button>
+
+            <button class="brand-btn" onclick="loadBrand('Royal Enfield')">
+                <img src="{{ url_for('static', filename='images/royal_enfield.jpg') }}">
+                <p>Royal Enfield</p>
+            </button>
+
+            <button class="brand-btn" onclick="loadBrand('Bajaj')">
+                <img src="{{ url_for('static', filename='images/bajaj.jpg') }}">
+                <p>Bajaj</p>
+            </button>
+
+            <button class="brand-btn" onclick="loadBrand('TVS')">
+                <img src="{{ url_for('static', filename='images/tvs.jpg') }}">
+                <p>TVS</p>
+            </button>
+
+        </div>
+
+        <br>
+
+        <div id="brandData"></div>
+
+    </div>
+</div>
+
+<script>
+function loadBrand(brandName){
+    fetch("/get_accessories/" + brandName)
+    .then(response => response.json())
+    .then(data => {
+
+        let html = "<table>";
+        html += "<tr><th>Accessory</th><th>Price</th><th>Stock</th></tr>";
+
+        if(data.length === 0){
+            html += "<tr><td colspan='3'>No accessories available</td></tr>";
+        }
+
+        data.forEach(item=>{
+            html += `<tr>
+                        <td>${item.accessory}</td>
+                        <td>₹${item.price}</td>
+                        <td>${item.quantity}</td>
+                     </tr>`;
+        });
+
+        html += "</table>";
+
+        document.getElementById("brandData").innerHTML = html;
+    });
+}
+</script>
+
+{% endblock %}

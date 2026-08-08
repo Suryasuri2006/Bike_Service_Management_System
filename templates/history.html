@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="history-flex">
+
+    <!-- Customer History -->
+    <div class="card">
+        <h2>Customer History</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Brand</th>
+                <th>Accessory</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+            {% for h in history %}
+<tr>
+    <td>{{ h.name }}</td>
+    <td>{{ h.brand }}</td>
+    <td>{{ h.accessory }}</td>
+    <td>₹{{ h.total_price }}</td>
+    <td>
+        <a href="{{ url_for('delete_customer', id=h.id) }}" class="delete-btn">
+    Delete
+</a>
+
+    </td>
+</tr>
+{% endfor %}
+
+        </table>
+    </div>
+
+    <!-- Stock Details -->
+    <div class="card">
+        <h2>Stock Details</h2>
+
+        <table>
+            <tr>
+                <th>Brand</th>
+                <th>Accessory</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+            {% for s in stock %}
+            <tr>
+                <td>{{ s.brand }}</td>
+                <td>{{ s.accessory }}</td>
+                <td>{{ s.quantity }}</td>
+                <td>
+                    <a href="/delete_stock/{{ s.id }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
